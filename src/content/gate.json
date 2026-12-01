@@ -1,0 +1,25 @@
+{
+  "title": "Mauricio Diaz",
+  "description": "Mauricio Diaz, ingeniero de producto en Honduras. Software a medida, consultoría y agentes de IA. English page available.",
+  "ogAlt": "Monograma MD de Mauricio Diaz, con entrada en español y en inglés.",
+  "skip": "Saltar al contenido",
+  "choose": "Elige el idioma. Esta página no cambia sola.",
+  "es": {
+    "heading": "Español",
+    "text": "Ingeniero de producto. Software a medida, consultoría y agentes de IA para clientes de cualquier país. Fundador de CotitoHN Autonomous Digital Studio, en Honduras.",
+    "cta": "Leer la página en español"
+  },
+  "en": {
+    "heading": "English",
+    "text": "Product engineer. Custom software, consulting, and AI agents for clients in any country. Founder of CotitoHN Autonomous Digital Studio, in Honduras.",
+    "cta": "Read the page in English"
+  },
+  "contact": "WhatsApp +504 3395-7261. Busca proyectos y consultoría. Looking for projects and consulting.",
+  "footer": {
+    "portfolio": "Portafolio del estudio · Studio portfolio",
+    "updated": "Actualizado el",
+    "monogram": "El monograma MD se genera en cada build. No hay retrato.",
+    "fonts": "Fuentes",
+    "langLabel": "Idioma"
+  }
+}

@@ -1,0 +1,196 @@
+{
+  "locale": "en",
+  "htmlLang": "en",
+  "ogLocale": "en_US",
+  "title": "Mauricio Diaz, product engineer",
+  "description": "Product engineer in Honduras. Custom software, consulting, and AI agents, with Flutter, React, TypeScript, PostgreSQL, and Docker, for clients in any country.",
+  "ogAlt": "MD monogram and the name Mauricio Diaz on drafting paper.",
+  "skip": "Skip to content",
+  "positioning": "Product engineer. Custom software, consulting, and AI agents for clients in any country.",
+  "jobTitle": "Product Engineer",
+  "knowsAbout": [
+    "Product engineering",
+    "Custom software",
+    "Consulting",
+    "AI agents",
+    "Flutter",
+    "Dart",
+    "React",
+    "TypeScript",
+    "PostgreSQL",
+    "Docker"
+  ],
+  "nav": [
+    { "href": "#product", "label": "What he solves" },
+    { "href": "#plan", "label": "Plan" },
+    { "href": "#questions", "label": "Questions" },
+    { "href": "#facts", "label": "Facts" },
+    { "href": "#delivery", "label": "Contact" }
+  ],
+  "hero": {
+    "node": "Client",
+    "studio": "Mauricio Diaz is a product engineer and the founder of CotitoHN Autonomous Digital Studio, in Honduras. The line on this page follows the request: it enters at the client and leaves at delivery.",
+    "cta": "Message on WhatsApp",
+    "seeking": "He is looking for projects and consulting.",
+    "waMessage": "Hello Mauricio Diaz, I want to talk about a project or consulting."
+  },
+  "solves": {
+    "id": "product",
+    "node": "Product",
+    "heading": "What Mauricio Diaz solves",
+    "lede": "Four kinds of problem, each written as a problem and a result. Commissioned work lives in private repositories.",
+    "problemLabel": "Problem",
+    "resultLabel": "Result",
+    "items": [
+      {
+        "title": "A product that does not exist yet",
+        "problem": "The operation needs its own software.",
+        "result": "Mauricio Diaz designs and builds it to order: the mobile app in Flutter and Dart, the web in React and TypeScript, and the data in PostgreSQL."
+      },
+      {
+        "title": "A decision before building too much",
+        "problem": "Someone has to choose which product is worth building.",
+        "result": "Consulting from Mauricio Diaz, a product engineer, settles that choice before development."
+      },
+      {
+        "title": "Repetitive work and an AI agent",
+        "problem": "Part of the work is routine and should lean on AI agents.",
+        "result": "An AI-agent service inside the software, offered by CotitoHN Autonomous Digital Studio."
+      },
+      {
+        "title": "A client outside Honduras",
+        "problem": "The project is in an English-speaking country or in Europe.",
+        "result": "Mauricio Diaz works for clients in any country. This site is in Spanish and English for that reason."
+      }
+    ],
+    "nda": "Mauricio Diaz works in private repositories under confidentiality agreements. This page does not publish case studies, client names, or figures, and it has no case-study section."
+  },
+  "plan": {
+    "id": "plan",
+    "lede": "Each node is a layer Mauricio Diaz uses to build the system, in the order of the request.",
+    "layers": [
+      {
+        "id": "mobile",
+        "node": "Mobile app",
+        "size": "large",
+        "heading": "Flutter and Dart",
+        "text": "Mauricio Diaz builds the mobile app with Flutter and Dart."
+      },
+      {
+        "id": "web",
+        "node": "Web",
+        "size": "mid",
+        "heading": "React and TypeScript",
+        "text": "On the web, Mauricio Diaz has lately been working with React and the TypeScript ecosystem."
+      },
+      {
+        "id": "data-node",
+        "node": "Data",
+        "size": "small",
+        "heading": "PostgreSQL",
+        "text": "Data in the system lives in PostgreSQL."
+      },
+      {
+        "id": "infra",
+        "node": "Infrastructure",
+        "size": "small",
+        "heading": "Docker",
+        "text": "The infrastructure he uses to run the system is Docker."
+      }
+    ]
+  },
+  "agents": {
+    "id": "agents",
+    "node": "AI agents",
+    "heading": "AI agents",
+    "text": "CotitoHN Autonomous Digital Studio, the studio Mauricio Diaz founded, offers AI-agent services together with custom software and consulting."
+  },
+  "log": {
+    "id": "log",
+    "heading": "Studio log",
+    "lede": "Entries read during this build from public repositories at github.com/cotitohn. They are not client case studies.",
+    "repo": "Repository",
+    "pages": "GitHub Pages",
+    "pushed": "Last push",
+    "asPublished": "Description as published on GitHub"
+  },
+  "faq": {
+    "id": "questions",
+    "heading": "Questions from clients",
+    "lede": "Questions about the work of Mauricio Diaz. Build date: {date}.",
+    "items": [
+      {
+        "q": "What does Mauricio Diaz do?",
+        "a": "Mauricio Diaz is a product engineer and the founder of CotitoHN Autonomous Digital Studio. He offers consulting, custom software development, and AI-agent services."
+      },
+      {
+        "q": "What does he build with?",
+        "a": "On mobile he uses Flutter and Dart. On the web, React and the TypeScript ecosystem. Data lives in PostgreSQL, and infrastructure uses Docker."
+      },
+      {
+        "q": "Which countries does Mauricio Diaz work in?",
+        "a": "Mauricio Diaz works for clients in any country, including English-speaking countries and Europe. This site is in Spanish and English for that reason."
+      },
+      {
+        "q": "Where can earlier projects be seen?",
+        "a": "They are not public. The work sits in private repositories under confidentiality agreements. This page shows no case studies, no clients, and no figures."
+      },
+      {
+        "q": "How do you reach him, and what is he looking for?",
+        "a": "The contact is WhatsApp, +504 3395-7261. Mauricio Diaz is looking for projects and consulting. No other channel is published on this site."
+      },
+      {
+        "q": "What training does Mauricio Diaz have?",
+        "a": "A BTP in informatics, and a certificate from a one-year programming academy. He states a solid grasp of backend, databases, and frontend. Institution names are not published here."
+      }
+    ]
+  },
+  "facts": {
+    "id": "facts",
+    "heading": "Quick facts",
+    "updated": "Quick facts about Mauricio Diaz. Build date: {date}.",
+    "items": [
+      { "term": "Name", "detail": "Mauricio Diaz" },
+      { "term": "Role", "detail": "Product Engineer" },
+      { "term": "Studio", "detail": "Founder of CotitoHN Autonomous Digital Studio" },
+      { "term": "Nationality", "detail": "Honduras" },
+      { "term": "Training", "detail": "BTP in informatics. Certificate from a one-year programming academy." },
+      { "term": "Knowledge", "detail": "A solid grasp of backend, databases, and frontend." },
+      { "term": "Stack", "detail": "Flutter, Dart, React, TypeScript, PostgreSQL, and Docker." },
+      { "term": "Services", "detail": "Custom software, consulting, and AI agents." },
+      { "term": "Market", "detail": "Any country, including English-speaking countries and Europe." },
+      { "term": "Looking for", "detail": "Projects and consulting." },
+      { "term": "Contact", "detail": "WhatsApp +504 3395-7261" },
+      { "term": "LinkedIn", "detail": "https://www.linkedin.com/in/mauriciodiazhn/" },
+      { "term": "GitHub", "detail": "https://github.com/cotitohn" },
+      { "term": "Studio portfolio", "detail": "https://cotitohn.github.io/" }
+    ]
+  },
+  "contact": {
+    "id": "delivery",
+    "node": "Delivery",
+    "heading": "Contact",
+    "lede": "The published channel is WhatsApp. There is no email and no form on this page.",
+    "noHours": "No hours are published.",
+    "messageLabel": "The message that opens in WhatsApp",
+    "phoneLabel": "WhatsApp"
+  },
+  "footer": {
+    "portfolio": "Studio portfolio",
+    "updated": "Updated",
+    "monogram": "The MD monogram is generated on every build. There is no portrait.",
+    "fonts": "Fonts",
+    "langLabel": "Language"
+  },
+  "cotas": {
+    "version": "Version",
+    "build": "Build",
+    "weight": "First load of /es/, gzip",
+    "js": "Page JS",
+    "seedLive": "Monogram seed: public id {seed} from github.com/cotitohn",
+    "seedFixed": "Fixed seed {seed}. GitHub did not respond during this build."
+  },
+  "labels": {
+    "node": "Node"
+  }
+}

@@ -1,0 +1,29 @@
+---
+import { getEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Sheet from '../../components/Sheet.astro';
+import { abs } from '../../lib/site.mjs';
+
+const entry = await getEntry('site', 'en');
+if (!entry) throw new Error('Falta src/content/site/en.json');
+const copy = entry.data;
+---
+
+<Base
+  kind="profile"
+  locale="en"
+  title={copy.title}
+  description={copy.description}
+  skip={copy.skip}
+  ogLocale={copy.ogLocale}
+  ogImage={abs('/og-en.png')}
+  ogAlt={copy.ogAlt}
+  footer={copy.footer}
+  nav={copy.nav}
+  jobTitle={copy.jobTitle}
+  positioning={copy.positioning}
+  knowsAbout={copy.knowsAbout}
+  faq={copy.faq.items}
+>
+  <Sheet copy={copy} />
+</Base>

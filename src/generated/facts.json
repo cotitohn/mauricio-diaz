@@ -1,0 +1,22 @@
+{
+  "generatedAt": "2026-12-01",
+  "version": "1.0.0",
+  "seed": 362517468,
+  "seedSource": "github",
+  "log": [
+    {
+      "fullName": "cotitohn/demos-locales",
+      "description": "Sitios de demostración de CotitoHN (barbería y taller, datos ficticios)",
+      "repoUrl": "https://github.com/cotitohn/demos-locales",
+      "pagesUrl": "https://cotitohn.github.io/demos-locales/",
+      "pushedAt": "2026-12-01"
+    },
+    {
+      "fullName": "cotitohn/cotitohn.github.io",
+      "description": "Portafolio de CotitoHN Autonomous Digital Studio",
+      "repoUrl": "https://github.com/cotitohn/cotitohn.github.io",
+      "pagesUrl": "https://cotitohn.github.io/",
+      "pushedAt": "2026-12-01"
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+---
+import { getEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Monogram from '../components/Monogram.astro';
+import gate from '../content/gate.json';
+import { PHONE_DISPLAY, abs, wa } from '../lib/site.mjs';
+
+const es = await getEntry('site', 'es');
+if (!es) throw new Error('Falta src/content/site/es.json');
+const whatsapp = wa(es.data.hero.waMessage);
+---
+
+<Base
+  kind="root"
+  locale="root"
+  title={gate.title}
+  description={gate.description}
+  skip={gate.skip}
+  ogLocale="es_HN"
+  ogImage={abs('/og-root.png')}
+  ogAlt={gate.ogAlt}
+  footer={gate.footer}
+  jobTitle={es.data.jobTitle}
+  positioning={es.data.positioning}
+  knowsAbout={es.data.knowsAbout}
+>
+  <div class="sheet">
+    <div class="trunk" aria-hidden="true">
+      <div class="trunk__line"></div>
+      <div class="pulse"></div>
+    </div>
+    <div class="gate__top">
+      <h1>Mauricio Diaz</h1>
+      <div class="titleblock">
+        <Monogram label="Monograma MD de Mauricio Diaz" />
+        <p>{es.data.jobTitle}. {es.data.hero.node}.</p>
+      </div>
+    </div>
+    <p class="choose">{gate.choose}</p>
+    <div class="gate">
+      <article class="plate plate--solid" lang="es">
+        <h2>{gate.es.heading}</h2>
+        <p>{gate.es.text}</p>
+        <a href={abs('/es/')}>{gate.es.cta}</a>
+      </article>
+      <article class="plate plate--dash" lang="en">
+        <h2>{gate.en.heading}</h2>
+        <p>{gate.en.text}</p>
+        <a href={abs('/en/')}>{gate.en.cta}</a>
+      </article>
+    </div>
+    <p class="studio">{gate.contact}</p>
+    <a class="stamp" href={whatsapp}>
+      <span class="stamp__k">WhatsApp</span>
+      <span class="stamp__n">{PHONE_DISPLAY}</span>
+    </a>
+  </div>
+</Base>
