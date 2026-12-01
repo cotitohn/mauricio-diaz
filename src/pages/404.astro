@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import gate from '../content/gate.json';
+import { abs } from '../lib/site.mjs';
+---
+
+<Base
+  kind="missing"
+  locale="root"
+  title="Página no encontrada · Mauricio Diaz"
+  description="Esta dirección no está en el plano de Mauricio Diaz."
+  skip={gate.skip}
+  ogLocale="es_HN"
+  ogImage={abs('/og-root.png')}
+  ogAlt={gate.ogAlt}
+  footer={gate.footer}
+  robots="noindex, follow"
+>
+  <article class="missing" lang="es">
+    <h1>Esta lámina no está en el plano.</h1>
+    <p>La dirección no corresponde a una página de Mauricio Diaz.</p>
+    <p><a href={abs('/')}>Volver al inicio</a></p>
+    <p><a href={abs('/es/')}>Leer en español</a> · <a href={abs('/en/')}>Read in English</a></p>
+  </article>
+</Base>

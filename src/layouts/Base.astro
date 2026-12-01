@@ -1,0 +1,154 @@
+---
+import '../styles/global.css';
+import displayFont from '../fonts/bricolage-grotesque-700.woff2';
+import Seo from '../components/Seo.astro';
+import JsonLd from '../components/JsonLd.astro';
+import facts from '../generated/facts.json';
+import { GITHUB, LINKEDIN, PERSON_NAME, STUDIO_URL, abs } from '../lib/site.mjs';
+
+interface NavItem {
+  href: string;
+  label: string;
+}
+
+interface FooterCopy {
+  portfolio: string;
+  updated: string;
+  monogram: string;
+  fonts: string;
+  langLabel: string;
+}
+
+interface FaqItem {
+  q: string;
+  a: string;
+}
+
+interface Props {
+  kind: 'profile' | 'root' | 'missing';
+  locale: 'es' | 'en' | 'root';
+  title: string;
+  description: string;
+  skip: string;
+  ogLocale: string;
+  ogImage: string;
+  ogAlt: string;
+  footer: FooterCopy;
+  nav?: NavItem[];
+  jobTitle?: string;
+  positioning?: string;
+  knowsAbout?: string[];
+  faq?: FaqItem[];
+  robots?: string;
+}
+
+const {
+  kind,
+  locale,
+  title,
+  description,
+  skip,
+  ogLocale,
+  ogImage,
+  ogAlt,
+  footer,
+  nav = [],
+  jobTitle,
+  positioning,
+  knowsAbout,
+  faq,
+  robots,
+} = Astro.props;
+
+const htmlLang = locale === 'en' ? 'en' : 'es';
+const home = locale === 'en' ? abs('/en/') : locale === 'es' ? abs('/es/') : abs('/');
+const canonical = home;
+const base = import.meta.env.BASE_URL;
+const fontLinks = [
+  { href: `${base}fonts/OFL-BricolageGrotesque.txt`, label: 'Bricolage Grotesque' },
+  { href: `${base}fonts/OFL-Newsreader.txt`, label: 'Newsreader' },
+  { href: `${base}fonts/OFL-IBMPlexMono.txt`, label: 'IBM Plex Mono' },
+];
+---
+
+<!doctype html>
+<html lang={htmlLang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={`${base}apple-touch-icon.png`} />
+    <meta name="theme-color" content="#f3f0e6" />
+    <meta name="color-scheme" content="light" />
+    <!--
+      Verificación de buscadores: slot vacío a propósito.
+      Mau pega aquí la meta de Google Search Console y la de Bing.
+      No hay un código inventado.
+    -->
+    <Seo
+      title={title}
+      description={description}
+      canonical={canonical}
+      ogLocale={ogLocale}
+      ogImage={ogImage}
+      ogAlt={ogAlt}
+      robots={robots}
+      alternates={kind !== 'missing'}
+    />
+    {
+      kind !== 'missing' && (
+        <JsonLd
+          kind={kind === 'profile' ? 'profile' : 'root'}
+          locale={locale === 'en' ? 'en' : 'es'}
+          description={positioning ?? description}
+          jobTitle={jobTitle}
+          knowsAbout={knowsAbout}
+          faq={faq}
+        />
+      )
+    }
+  </head>
+  <body>
+    <a class="skip" href="#contenido">{skip}</a>
+    <header class="margin-bar">
+      <a class="margin-bar__name" href={abs('/')}>{PERSON_NAME}</a>
+      <nav class="margin-langs" aria-label={footer.langLabel}>
+        <a href={abs('/es/')} hreflang="es" aria-current={locale === 'es' ? 'page' : undefined}>ES</a>
+        <a href={abs('/en/')} hreflang="en" aria-current={locale === 'en' ? 'page' : undefined}>EN</a>
+      </nav>
+      {
+        nav.length > 0 && (
+          <nav class="margin-nav" aria-label={locale === 'en' ? 'Sections' : 'Secciones'}>
+            {nav.map((item) => (
+              <a href={item.href}>{item.label}</a>
+            ))}
+          </nav>
+        )
+      }
+    </header>
+    <main id="contenido">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <nav aria-label={footer.portfolio}>
+        <a href={LINKEDIN} rel="me">LinkedIn</a>
+        <a href={GITHUB} rel="me">GitHub</a>
+        <a href={STUDIO_URL}>{footer.portfolio}</a>
+      </nav>
+      <div class="footer-meta">
+        <p>{footer.updated} {facts.generatedAt}.</p>
+        <p>{footer.monogram}</p>
+        <p>
+          {footer.fonts}:{fontLinks.map((font, index) => (
+            <>
+              {index === 0 ? ' ' : ', '}
+              <a href={font.href}>{font.label}</a>
+            </>
+          ))}{' '}
+          OFL.
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

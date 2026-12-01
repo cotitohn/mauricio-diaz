@@ -1,0 +1,236 @@
+---
+import facts from '../generated/facts.json';
+import { PHONE_DISPLAY, fill, wa } from '../lib/site.mjs';
+import Monogram from './Monogram.astro';
+import Trace from './Trace.astro';
+
+interface Copy {
+  locale: 'es' | 'en';
+  positioning: string;
+  jobTitle: string;
+  hero: {
+    node: string;
+    studio: string;
+    cta: string;
+    seeking: string;
+    waMessage: string;
+  };
+  solves: {
+    id: string;
+    node: string;
+    heading: string;
+    lede: string;
+    problemLabel: string;
+    resultLabel: string;
+    items: { title: string; problem: string; result: string }[];
+    nda: string;
+  };
+  plan: {
+    id: string;
+    lede: string;
+    layers: { id: string; node: string; size: string; heading: string; text: string }[];
+  };
+  agents: { id: string; node: string; heading: string; text: string };
+  log: {
+    id: string;
+    heading: string;
+    lede: string;
+    repo: string;
+    pages: string;
+    pushed: string;
+    asPublished: string;
+  };
+  faq: { id: string; heading: string; lede: string; items: { q: string; a: string }[] };
+  facts: { id: string; heading: string; updated: string; items: { term: string; detail: string }[] };
+  contact: {
+    id: string;
+    node: string;
+    heading: string;
+    lede: string;
+    noHours: string;
+    messageLabel: string;
+    phoneLabel: string;
+  };
+  cotas: {
+    version: string;
+    build: string;
+    weight: string;
+    js: string;
+    seedLive: string;
+    seedFixed: string;
+  };
+  labels: { node: string };
+}
+
+interface Props {
+  copy: Copy;
+}
+
+const { copy } = Astro.props;
+const whatsapp = wa(copy.hero.waMessage);
+const seedTemplate = facts.seedSource === 'github' ? copy.cotas.seedLive : copy.cotas.seedFixed;
+const seedLine = fill(seedTemplate, { seed: facts.seed });
+const monogramLabel =
+  copy.locale === 'en' ? 'MD monogram of Mauricio Diaz' : 'Monograma MD de Mauricio Diaz';
+const linkFacts = new Set(['LinkedIn', 'GitHub', 'Portafolio del estudio', 'Studio portfolio']);
+---
+
+<div class="sheet">
+  <div class="trunk" aria-hidden="true">
+    <div class="trunk__line"></div>
+    <div class="pulse"></div>
+  </div>
+
+  <header class="hero">
+    <div class="hero__top">
+      <h1>Mauricio Diaz</h1>
+      <div class="titleblock framed">
+        <Trace />
+        <Monogram label={monogramLabel} />
+        <div>
+          <p class="node"><span class="node__dot" aria-hidden="true"></span>{copy.labels.node} · {copy.hero.node}</p>
+          <ul class="cotas">
+            <li>{copy.cotas.version} {facts.version}</li>
+            <li>{copy.cotas.build} {facts.generatedAt}</li>
+            <li>{copy.cotas.weight}: __PAGE_WEIGHT__</li>
+            <li>{copy.cotas.js}: __JS_WEIGHT__</li>
+            <li>{seedLine}</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <p class="lead">{copy.positioning}</p>
+    <a class="stamp" href={whatsapp}>
+      <span class="stamp__k">{copy.hero.cta}</span>
+      <span class="stamp__n">{PHONE_DISPLAY}</span>
+    </a>
+    <p class="seeking">{copy.hero.seeking}</p>
+    <p class="studio">{copy.hero.studio}</p>
+  </header>
+
+  <section class="station" id={copy.solves.id} aria-labelledby={`${copy.solves.id}-title`}>
+    <p class="node"><span class="node__dot" aria-hidden="true"></span>{copy.labels.node} · {copy.solves.node}</p>
+    <h2 id={`${copy.solves.id}-title`}>{copy.solves.heading}</h2>
+    <p class="lede">{copy.solves.lede}</p>
+    {
+      copy.solves.items.map((item, index) => (
+        <article class:list={['problem', index === 0 && 'problem--lead']}>
+          <h3>{item.title}</h3>
+          <p class="field">
+            <b>{copy.solves.problemLabel}</b>
+            {item.problem}
+          </p>
+          <p class="field">
+            <b>{copy.solves.resultLabel}</b>
+            {item.result}
+          </p>
+        </article>
+      ))
+    }
+    <aside class="nda">
+      <p>{copy.solves.nda}</p>
+    </aside>
+  </section>
+
+  <div class="plan" id={copy.plan.id}>
+    <p class="lede">{copy.plan.lede}</p>
+    {
+      copy.plan.layers.map((layer) => (
+        <section class={`layer layer--${layer.size}`} id={layer.id} aria-labelledby={`${layer.id}-title`}>
+          <p class="node">
+            <span class="node__dot" aria-hidden="true" />
+            {copy.labels.node} · {layer.node}
+          </p>
+          <h2 id={`${layer.id}-title`}>{layer.heading}</h2>
+          <p>{layer.text}</p>
+        </section>
+      ))
+    }
+  </div>
+
+  <section class="agents framed" id={copy.agents.id} aria-labelledby={`${copy.agents.id}-title`}>
+    <Trace />
+    <p class="node"><span class="node__dot" aria-hidden="true"></span>{copy.labels.node} · {copy.agents.node}</p>
+    <h2 id={`${copy.agents.id}-title`}>{copy.agents.heading}</h2>
+    <p>{copy.agents.text}</p>
+  </section>
+
+  {
+    facts.log.length > 0 && (
+      <section class="log" id={copy.log.id} aria-labelledby={`${copy.log.id}-title`}>
+        <h2 id={`${copy.log.id}-title`}>{copy.log.heading}</h2>
+        <p>{copy.log.lede}</p>
+        <ul>
+          {facts.log.map((entry) => (
+            <li>
+              <h3>{entry.fullName}</h3>
+              {entry.description && (
+                <p>
+                  {copy.log.asPublished}: {entry.description}
+                </p>
+              )}
+              <p>
+                {copy.log.repo}: <a href={entry.repoUrl}>{entry.repoUrl}</a>
+              </p>
+              {entry.pagesUrl && (
+                <p>
+                  {copy.log.pages}: <a href={entry.pagesUrl}>{entry.pagesUrl}</a>
+                </p>
+              )}
+              <p>
+                {copy.log.pushed}: <time datetime={entry.pushedAt}>{entry.pushedAt}</time>
+              </p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+
+  <section class="notes faq" id={copy.faq.id} aria-labelledby={`${copy.faq.id}-title`}>
+    <h2 id={`${copy.faq.id}-title`}>{copy.faq.heading}</h2>
+    <p class="lede">{fill(copy.faq.lede, { date: facts.generatedAt })}</p>
+    {
+      copy.faq.items.map((item) => (
+        <details open>
+          <summary>{item.q}</summary>
+          <p>{item.a}</p>
+        </details>
+      ))
+    }
+  </section>
+
+  <section class="notes facts" id={copy.facts.id} aria-labelledby={`${copy.facts.id}-title`}>
+    <h2 id={`${copy.facts.id}-title`}>{copy.facts.heading}</h2>
+    <p class="updated">{fill(copy.facts.updated, { date: facts.generatedAt })}</p>
+    <dl>
+      {
+        copy.facts.items.map((item) => (
+          <div class="row">
+            <dt>{item.term}</dt>
+            <dd>
+              {linkFacts.has(item.term) ? <a href={item.detail}>{item.detail}</a> : item.detail}
+            </dd>
+          </div>
+        ))
+      }
+    </dl>
+  </section>
+
+  <section class="station contact framed" id={copy.contact.id} aria-labelledby={`${copy.contact.id}-title`}>
+    <Trace />
+    <p class="node"><span class="node__dot" aria-hidden="true"></span>{copy.labels.node} · {copy.contact.node}</p>
+    <h2 id={`${copy.contact.id}-title`}>{copy.contact.heading}</h2>
+    <p class="lede">{copy.contact.lede}</p>
+    <p class="phone">{PHONE_DISPLAY}</p>
+    <a class="stamp" href={whatsapp}>
+      <span class="stamp__k">{copy.hero.cta}</span>
+      <span class="stamp__n">{copy.contact.phoneLabel}</span>
+    </a>
+    <p class="seeking">{copy.contact.noHours}</p>
+    <p class="message">
+      <span>{copy.contact.messageLabel}</span>
+      «{copy.hero.waMessage}»
+    </p>
+  </section>
+</div>
