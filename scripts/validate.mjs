@@ -2,7 +2,7 @@ import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
 import { extname, join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { gzipSync } from 'node:zlib';
-import { PHONE_DISPLAY, PHONE_E164, wa } from '../src/lib/site.mjs';
+import { CANONICAL_ORIGIN, PHONE_DISPLAY, PHONE_E164, wa } from '../src/lib/site.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(root, 'dist');
@@ -44,16 +44,9 @@ function attr(tag, name) {
   return match ? match[1] : null;
 }
 
-function hreflangMap(html) {
-  const map = {};
-  for (const tag of links(html)) {
-    const rel = attr(tag, 'rel');
-    if (rel !== 'alternate') continue;
-    const lang = attr(tag, 'hreflang');
-    const href = attr(tag, 'href');
-    if (lang && href) map[lang] = href;
-  }
-  return map;
+function robotsMeta(html) {
+  const match = html.match(/<meta\s+name="robots"\s+content="([^"]*)"/i);
+  return match ? match[1] : null;
 }
 
 function canonical(html) {
@@ -73,10 +66,10 @@ function countH1(html) {
   return [...html.matchAll(/<h1\b/g)].length;
 }
 
-const expectedAlternates = {
-  es: `${ORIGIN}/es/`,
-  en: `${ORIGIN}/en/`,
-  'x-default': `${ORIGIN}/`,
+const canonicalByPage = {
+  'index.html': `${CANONICAL_ORIGIN}/es/`,
+  'es/index.html': `${CANONICAL_ORIGIN}/es/`,
+  'en/index.html': `${CANONICAL_ORIGIN}/en/`,
 };
 
 const pages = {
@@ -89,16 +82,17 @@ for (const [file, url] of Object.entries(pages)) {
   if (!existsSync(join(dist, file))) fail(`falta ${file}`);
   else {
     const html = read(file);
+    const wantCanonical = canonicalByPage[file];
     if (countH1(html) !== 1) fail(`${file} tiene ${countH1(html)} h1`);
     if (!html.includes('<html lang="')) fail(`${file} sin lang`);
-    if (canonical(html) !== url) fail(`${file} canonical ${canonical(html)} != ${url}`);
-    const map = hreflangMap(html);
-    for (const [lang, href] of Object.entries(expectedAlternates)) {
-      if (map[lang] !== href) fail(`${file} hreflang ${lang} = ${map[lang]}`);
+    if (robotsMeta(html) !== 'noindex, follow') fail(`${file} robots ${robotsMeta(html)}`);
+    if (canonical(html) !== wantCanonical) fail(`${file} canonical ${canonical(html)} != ${wantCanonical}`);
+    if (links(html).some((tag) => attr(tag, 'rel') === 'alternate' && attr(tag, 'hreflang'))) {
+      fail(`${file} tiene hreflang (canonical apunta a v3)`);
     }
     if (!html.includes('<title>')) fail(`${file} sin title`);
     if (!html.includes('name="description"')) fail(`${file} sin description`);
-    if (!html.includes(`property="og:url" content="${url}"`)) fail(`${file} og:url`);
+    if (!html.includes(`property="og:url" content="${wantCanonical}"`)) fail(`${file} og:url`);
     if (!html.includes('property="og:type" content="profile"')) fail(`${file} og:type`);
     if (!html.includes('name="twitter:card" content="summary_large_image"')) fail(`${file} twitter`);
     if (/<meta[^>]+http-equiv="refresh"/i.test(html)) fail(`${file} redirige con meta refresh`);
@@ -109,7 +103,7 @@ for (const [file, url] of Object.entries(pages)) {
     if (!text.includes('Mauricio Diaz')) fail(`${file} no dice el nombre`);
     const data = jsonLd(html);
     if (!data) fail(`${file} sin JSON-LD`);
-    else validateGraph(file, data, url);
+    else validateGraph(file, data, wantCanonical);
   }
 }
 
@@ -134,7 +128,7 @@ function validateGraph(file, data, url) {
     'https://www.linkedin.com/in/mauriciodiazhn/',
   ].sort();
   if (same.join('|') !== want.join('|')) fail(`${file} sameAs ${same.join(', ')}`);
-  if (!String(person.url).startsWith(ORIGIN)) fail(`${file} person url`);
+  if (!String(person.url).startsWith(CANONICAL_ORIGIN)) fail(`${file} person url`);
   if (!String(person.image).startsWith(`${ORIGIN}/`)) fail(`${file} person image`);
   const org = graph.find((node) => node['@type'] === 'Organization');
   if (org.name !== 'CotitoHN Autonomous Digital Studio') fail(`${file} org name`);
@@ -150,7 +144,7 @@ function validateGraph(file, data, url) {
     if (profile.mainEntity?.['@id'] !== person['@id']) fail(`${file} mainEntity`);
   }
   const blob = JSON.stringify(data);
-  if (!blob.includes(ORIGIN)) fail(`${file} JSON-LD sin URL del sitio`);
+  if (!blob.includes(CANONICAL_ORIGIN)) fail(`${file} JSON-LD sin URL canónica v3`);
 }
 
 const esHtml = read('es/index.html');
@@ -236,7 +230,6 @@ const required = [
   'en/index.md',
   'index.md',
   'robots.txt',
-  'sitemap-index.xml',
   '404.html',
   'favicon.svg',
   'apple-touch-icon.png',
@@ -257,30 +250,12 @@ for (const agent of ['GPTBot', 'ClaudeBot', 'Google-Extended', 'CCBot']) {
   const block = robots.split(`User-agent: ${agent}`)[1] ?? '';
   if (!block.startsWith('\nDisallow: /')) fail(`robots no bloquea ${agent}`);
 }
-if (!robots.includes('Sitemap: https://cotitohn.github.io/mauricio-diaz/sitemap-index.xml')) {
-  fail('sitemap de robots no es absoluto');
-}
+if (/^Sitemap:/im.test(robots)) fail('robots.txt de v1 no debe declarar Sitemap');
 
 const rootRobots = readFileSync(join(root, 'docs/robots-raiz.txt'), 'utf8');
 if (!rootRobots.includes('Disallow: /mauricio-diaz/')) fail('docs/robots-raiz.txt sin bloqueo acotado');
 if (!rootRobots.includes('Sitemap: https://cotitohn.github.io/mauricio-diaz/sitemap-index.xml')) {
   fail('docs/robots-raiz.txt sin sitemap absoluto');
-}
-
-const sitemapIndex = read('sitemap-index.xml');
-const childHref = sitemapIndex.match(/<loc>([^<]+)<\/loc>/)?.[1];
-if (!childHref || !childHref.startsWith(`${ORIGIN}/`)) fail(`sitemap index ${childHref}`);
-const childName = childHref ? childHref.slice(`${ORIGIN}/`.length) : '';
-if (!childName || !existsSync(join(dist, childName))) fail('falta el sitemap hijo');
-else {
-  const child = read(childName);
-  for (const url of Object.values(pages)) {
-    if (!child.includes(`<loc>${url}</loc>`)) fail(`sitemap sin ${url}`);
-  }
-  for (const href of Object.values(expectedAlternates)) {
-    if (!child.includes(href)) fail(`sitemap sin alternate ${href}`);
-  }
-  if (!child.includes('hreflang="x-default"')) fail('sitemap sin x-default');
 }
 
 for (const file of ['llms.txt', 'llms-full.txt', 'en/llms.txt', 'en/llms-full.txt', 'es/index.md', 'en/index.md']) {
@@ -290,6 +265,8 @@ for (const file of ['llms.txt', 'llms-full.txt', 'en/llms.txt', 'en/llms-full.tx
 }
 
 const notFound = read('404.html');
+if (robotsMeta(notFound) !== 'noindex, follow') fail('404 robots');
+if (canonical(notFound) !== `${CANONICAL_ORIGIN}/es/`) fail('404 canonical');
 if (!/noindex/.test(notFound)) fail('404 sin noindex');
 if (countH1(notFound) !== 1) fail('404 h1');
 

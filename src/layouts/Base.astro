@@ -4,7 +4,7 @@ import displayFont from '../fonts/bricolage-grotesque-700.woff2';
 import Seo from '../components/Seo.astro';
 import JsonLd from '../components/JsonLd.astro';
 import facts from '../generated/facts.json';
-import { GITHUB, LINKEDIN, PERSON_NAME, STUDIO_URL, abs } from '../lib/site.mjs';
+import { GITHUB, LINKEDIN, PERSON_NAME, STUDIO_URL, abs, canonicalAbs } from '../lib/site.mjs';
 
 interface NavItem {
   href: string;
@@ -62,7 +62,7 @@ const {
 
 const htmlLang = locale === 'en' ? 'en' : 'es';
 const home = locale === 'en' ? abs('/en/') : locale === 'es' ? abs('/es/') : abs('/');
-const canonical = home;
+const canonical = canonicalAbs(locale);
 const base = import.meta.env.BASE_URL;
 const fontLinks = [
   { href: `${base}fonts/OFL-BricolageGrotesque.txt`, label: 'Bricolage Grotesque' },
@@ -94,7 +94,6 @@ const fontLinks = [
       ogImage={ogImage}
       ogAlt={ogAlt}
       robots={robots}
-      alternates={kind !== 'missing'}
     />
     {
       kind !== 'missing' && (

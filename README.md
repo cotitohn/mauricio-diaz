@@ -1,5 +1,7 @@
 # Mauricio Diaz
 
+> **Archivo (v1).** Desde el 10 dic 2026 el sitio canónico es [mauricio-diaz-v3](https://cotitohn.github.io/mauricio-diaz-v3/). Esta copia en `/mauricio-diaz/` sigue en GitHub Pages pero lleva `noindex, follow` y `rel=canonical` hacia la v3 equivalente.
+
 Sitio personal de producción. Se publica en [https://cotitohn.github.io/mauricio-diaz/](https://cotitohn.github.io/mauricio-diaz/) con GitHub Pages (Source: GitHub Actions).
 
 Astro estático. `site` es `https://cotitohn.github.io` y `base` es `/mauricio-diaz`. La raíz es la página x-default, con enlaces visibles a `/es/` y `/en/`. No hay redirección por idioma.

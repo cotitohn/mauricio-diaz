@@ -1,5 +1,12 @@
 export const SITE_ORIGIN = 'https://cotitohn.github.io';
 export const BASE_PATH = '/mauricio-diaz';
+/** Sitio canónico (v3) desde 2026-12-10. Esta copia (v1) es archivo con noindex. */
+export const CANONICAL_ORIGIN = 'https://cotitohn.github.io/mauricio-diaz-v3';
+
+export function canonicalAbs(locale) {
+  const lang = locale === 'en' ? 'en' : 'es';
+  return `${CANONICAL_ORIGIN}/${lang}/`;
+}
 export const PHONE_E164 = '50433957261';
 export const PHONE_DISPLAY = '+504 3395-7261';
 export const LINKEDIN = 'https://www.linkedin.com/in/mauriciodiazhn/';

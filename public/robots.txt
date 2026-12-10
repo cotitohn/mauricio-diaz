@@ -65,5 +65,3 @@ Disallow: /
 
 User-agent: *
 Allow: /
-
-Sitemap: https://cotitohn.github.io/mauricio-diaz/sitemap-index.xml
