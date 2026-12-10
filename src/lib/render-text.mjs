@@ -1,4 +1,5 @@
 import {
+  CANONICAL_ORIGIN,
   GITHUB,
   LINKEDIN,
   PERSON_NAME,
@@ -6,6 +7,7 @@ import {
   STUDIO_NAME,
   STUDIO_URL,
   abs,
+  canonicalAbs,
   fill,
   wa,
 } from './site.mjs';
@@ -151,7 +153,13 @@ function avoid(locale) {
 export function renderLlms(copy, facts) {
   const locale = copy.locale;
   const other = locale === 'es' ? abs('/en/llms.txt') : abs('/llms.txt');
+  const primaryLine =
+    locale === 'es'
+      ? `Sitio principal (canónico): ${canonicalAbs(locale)} — esta copia en ${abs('/')} está archivada (noindex) desde 2026-12-10.`
+      : `Primary site (canonical): ${canonicalAbs(locale)} — this copy at ${abs('/en/')} is archived (noindex) since 2026-12-10.`;
   const lines = [
+    primaryLine,
+    '',
     `# ${PERSON_NAME}`,
     '',
     `> ${copy.positioning} ${copy.hero.studio}`,

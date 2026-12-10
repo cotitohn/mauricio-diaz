@@ -1,5 +1,4 @@
 ---
-import { abs } from '../lib/site.mjs';
 
 interface Props {
   title: string;
@@ -9,7 +8,6 @@ interface Props {
   ogImage: string;
   ogAlt: string;
   robots?: string;
-  alternates?: boolean;
 }
 
 const {
@@ -19,22 +17,15 @@ const {
   ogLocale,
   ogImage,
   ogAlt,
-  robots = 'index,follow',
-  alternates = true,
+  robots = 'noindex, follow',
 } = Astro.props;
 const alternateLocale = ogLocale === 'en_US' ? 'es_HN' : 'en_US';
-const links = [
-  { hreflang: 'es', href: abs('/es/') },
-  { hreflang: 'en', href: abs('/en/') },
-  { hreflang: 'x-default', href: abs('/') },
-];
 ---
 
 <title>{title}</title>
 <meta name="description" content={description} />
-{alternates && <link rel="canonical" href={canonical} />}
+<link rel="canonical" href={canonical} />
 <meta name="robots" content={robots} />
-{alternates && links.map((alt) => <link rel="alternate" hreflang={alt.hreflang} href={alt.href} />)}
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
 <meta property="og:url" content={canonical} />

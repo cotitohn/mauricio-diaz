@@ -1,12 +1,14 @@
 ---
 import facts from '../generated/facts.json';
 import {
+  CANONICAL_ORIGIN,
   GITHUB,
   LINKEDIN,
   PERSON_NAME,
   STUDIO_NAME,
   STUDIO_URL,
   abs,
+  canonicalAbs,
 } from '../lib/site.mjs';
 
 interface FaqItem {
@@ -24,10 +26,10 @@ interface Props {
 }
 
 const { kind, locale = 'es', description, jobTitle, knowsAbout = [], faq = [] } = Astro.props;
-const personId = abs('/#person');
-const orgId = abs('/#cotitohn');
-const websiteId = abs('/#website');
-const pageUrl = kind === 'root' ? abs('/') : abs(`/${locale}/`);
+const personId = `${CANONICAL_ORIGIN}/es/#person`;
+const orgId = `${CANONICAL_ORIGIN}/es/#cotitohn`;
+const websiteId = `${CANONICAL_ORIGIN}/es/#website`;
+const pageUrl = kind === 'root' ? canonicalAbs('root') : canonicalAbs(locale);
 const image = abs('/monogram.png');
 
 const person = {
@@ -37,7 +39,7 @@ const person = {
   jobTitle: jobTitle ?? 'Ingeniero de producto',
   description,
   image,
-  url: abs('/'),
+  url: canonicalAbs('es'),
   nationality: { '@type': 'Country', name: 'Honduras' },
   knowsAbout,
   sameAs: [LINKEDIN, GITHUB],
@@ -56,7 +58,7 @@ const organization = {
 const website = {
   '@type': 'WebSite',
   '@id': websiteId,
-  url: abs('/'),
+  url: canonicalAbs('es'),
   name: PERSON_NAME,
   inLanguage: ['es', 'en'],
 };
